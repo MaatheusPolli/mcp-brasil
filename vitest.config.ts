@@ -13,6 +13,7 @@ export default defineConfig({
         'src/tools/registry.ts',
         'src/tools/*/index.ts',
         'src/tools/*/schema.ts',
+        'src/providers/types.ts',
       ],
       thresholds: {
         lines: 90,

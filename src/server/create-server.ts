@@ -1,7 +1,12 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { ufResource } from '../resources/uf.resource.js';
 import { tools } from '../tools/registry.js';
 
-const VERSION = '0.1.0';
+// Mantido em sincronia manualmente com "version" no package.json. Evitamos
+// ler o package.json em runtime aqui porque o caminho relativo até ele muda
+// entre execução via tsx (a partir de src/) e o bundle único gerado pelo
+// tsup (a partir de dist/), o que tornaria a resolução do caminho frágil.
+const VERSION = '0.2.1';
 
 export function createServer(): McpServer {
   const server = new McpServer({
@@ -21,6 +26,13 @@ export function createServer(): McpServer {
       tool.handler as Parameters<typeof server.registerTool>[2],
     );
   }
+
+  server.registerResource(
+    ufResource.name,
+    ufResource.template,
+    ufResource.metadata,
+    ufResource.readCallback,
+  );
 
   return server;
 }

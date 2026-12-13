@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { DocumentoInvalidoError, NotFoundError, ProviderError } from '../../src/domain/errors.js';
+import {
+  DocumentoInvalidoError,
+  NotFoundError,
+  ProviderError,
+  RateLimitError,
+} from '../../src/domain/errors.js';
 
 describe('erros de domínio', () => {
   it('DocumentoInvalidoError carrega mensagem e nome', () => {
@@ -21,5 +26,11 @@ describe('erros de domínio', () => {
     const error = new NotFoundError('CEP não encontrado');
     expect(error.message).toBe('CEP não encontrado');
     expect(error.name).toBe('NotFoundError');
+  });
+
+  it('RateLimitError carrega mensagem e nome', () => {
+    const error = new RateLimitError('limite de requisições excedido');
+    expect(error.message).toBe('limite de requisições excedido');
+    expect(error.name).toBe('RateLimitError');
   });
 });

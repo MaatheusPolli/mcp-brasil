@@ -1,18 +1,19 @@
 import { loadConfig } from './infra/config.js';
 import { logger } from './infra/logger.js';
 import { createServer } from './server/create-server.js';
+import { startHttpTransport } from './server/transports/http.js';
 import { startStdioTransport } from './server/transports/stdio.js';
 
 async function main(): Promise<void> {
   const config = loadConfig();
-  const server = createServer();
 
-  if (config.transport === 'stdio') {
-    await startStdioTransport(server);
+  if (config.transport === 'http') {
+    await startHttpTransport(config.port);
     return;
   }
 
-  throw new Error(`Transporte "${config.transport}" ainda não implementado.`);
+  const server = createServer();
+  await startStdioTransport(server);
 }
 
 main().catch((error: unknown) => {

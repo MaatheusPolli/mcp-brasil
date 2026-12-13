@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "mcp-brasil": {
+      "command": "npx",
+      "args": ["-y", "mcp-brasil"]
+    }
+  }
+}
