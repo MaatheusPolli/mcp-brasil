@@ -1,13 +1,15 @@
 import { Cache } from '../../infra/cache.js';
+import { cacheTtlMs } from '../../infra/config.js';
 import { BrasilApiClient } from '../../providers/brasilapi.client.js';
 import type { DadosCnpj } from '../../providers/types.js';
 import { createConsultarCnpjHandler } from './handler.js';
 import { consultarCnpjShape } from './schema.js';
 
 const CNPJ_CACHE_TTL_MS = 60 * 60 * 1000;
+const cacheTtl = cacheTtlMs('CNPJ', CNPJ_CACHE_TTL_MS);
 
 const cnpjProvider = new BrasilApiClient();
-const cache = new Cache<string, DadosCnpj>({ ttlMs: CNPJ_CACHE_TTL_MS });
+const cache = new Cache<string, DadosCnpj>({ ttlMs: cacheTtl });
 
 export const consultarCnpjTool = {
   name: 'consultar_cnpj',

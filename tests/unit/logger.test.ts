@@ -1,10 +1,10 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest';
 import { logger } from '../../src/infra/logger.js';
 
 const originalEnv = { ...process.env };
 
 describe('logger', () => {
-  let writeSpy: ReturnType<typeof vi.spyOn>;
+  let writeSpy: MockInstance<typeof process.stderr.write>;
 
   beforeEach(() => {
     writeSpy = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);

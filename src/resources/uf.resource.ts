@@ -2,10 +2,12 @@ import { ResourceTemplate } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { ReadResourceTemplateCallback } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { NotFoundError } from '../domain/errors.js';
 import { Cache } from '../infra/cache.js';
+import { cacheTtlMs } from '../infra/config.js';
 import { IbgeClient } from '../providers/ibge.client.js';
 import type { Uf, UfProvider } from '../providers/types.js';
 
 const UF_CACHE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+const cacheTtl = cacheTtlMs('UF', UF_CACHE_TTL_MS);
 
 export const ufResourceTemplate = new ResourceTemplate('brasil://uf/{sigla}', {
   list: undefined,
@@ -46,7 +48,7 @@ export function createUfReadCallback(
 }
 
 const ufProvider = new IbgeClient();
-const cache = new Cache<string, Uf>({ ttlMs: UF_CACHE_TTL_MS });
+const cache = new Cache<string, Uf>({ ttlMs: cacheTtl });
 
 export const ufResource = {
   name: 'uf',

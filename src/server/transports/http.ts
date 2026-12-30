@@ -1,4 +1,5 @@
 import http, { type IncomingMessage, type ServerResponse } from 'node:http';
+import type { AddressInfo } from 'node:net';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import { createServer } from '../create-server.js';
 import { logger } from '../../infra/logger.js';
@@ -70,8 +71,10 @@ export function startHttpTransport(port: number): Promise<void> {
 
   return new Promise((resolve) => {
     httpServer.listen(port, () => {
+      // Com porta 0 o sistema escolhe uma livre; informamos a porta real.
+      const { port: portaReal } = httpServer.address() as AddressInfo;
       logger.info(
-        `Servidor MCP Brasil pronto (transporte HTTP) em http://localhost:${port}${MCP_PATH}`,
+        `Servidor MCP Brasil pronto (transporte HTTP) em http://localhost:${portaReal}${MCP_PATH}`,
       );
       resolve();
     });

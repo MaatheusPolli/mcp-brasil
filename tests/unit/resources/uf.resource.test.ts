@@ -17,7 +17,7 @@ describe('createUfReadCallback', () => {
     const result = await callback(new URL('brasil://uf/SP'), { sigla: 'SP' }, {} as never);
 
     expect(result.contents[0]?.mimeType).toBe('application/json');
-    expect(JSON.parse(result.contents[0]?.text as string)).toEqual(uf);
+    expect(JSON.parse((result.contents[0] as { text: string }).text)).toEqual(uf);
   });
 
   it('lança erro legível quando a UF não é encontrada', async () => {

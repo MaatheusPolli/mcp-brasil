@@ -1,13 +1,15 @@
 import { Cache } from '../../infra/cache.js';
+import { cacheTtlMs } from '../../infra/config.js';
 import { BrasilApiClient } from '../../providers/brasilapi.client.js';
 import type { DddInfo } from '../../providers/types.js';
 import { createDddHandler } from './handler.js';
 import { dddShape } from './schema.js';
 
 const DDD_CACHE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+const cacheTtl = cacheTtlMs('DDD', DDD_CACHE_TTL_MS);
 
 const dddProvider = new BrasilApiClient();
-const cache = new Cache<string, DddInfo>({ ttlMs: DDD_CACHE_TTL_MS });
+const cache = new Cache<string, DddInfo>({ ttlMs: cacheTtl });
 
 export const dddTool = {
   name: 'buscar_ddd',

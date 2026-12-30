@@ -2,40 +2,42 @@ import { spawn, type ChildProcess } from 'node:child_process';
 import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-const PORT = 4123;
 const BIN_PATH = path.resolve(__dirname, '../../bin/mcp-brasil.js');
 
-function waitForServerReady(child: ChildProcess): Promise<void> {
+// Sem prazo próprio: a subida termina com o log de "pronto" (que informa a porta
+// sorteada pelo sistema) ou com o processo saindo. O limite é o do hook.
+function waitForServerPort(child: ChildProcess): Promise<number> {
   return new Promise((resolve, reject) => {
-    const timeout = setTimeout(
-      () => reject(new Error('timeout esperando o servidor HTTP subir')),
-      5000,
-    );
+    let stderr = '';
     child.stderr?.on('data', (chunk: Buffer) => {
-      if (chunk.toString().includes('transporte HTTP')) {
-        clearTimeout(timeout);
-        resolve();
-      }
+      stderr += chunk.toString();
+      const porta = /http:\/\/localhost:(\d+)\/mcp/.exec(stderr)?.[1];
+      if (porta) resolve(Number(porta));
     });
+    child.once('error', reject);
+    child.once('exit', (code) =>
+      reject(new Error(`servidor HTTP saiu com código ${code}: ${stderr}`)),
+    );
   });
 }
 
 describe('e2e http', () => {
   let child: ChildProcess;
+  let port: number;
 
   beforeAll(async () => {
     child = spawn('node', [BIN_PATH], {
-      env: { ...process.env, MCP_TRANSPORT: 'http', MCP_PORT: String(PORT) },
+      env: { ...process.env, MCP_TRANSPORT: 'http', MCP_PORT: '0', LOG_LEVEL: 'info' },
     });
-    await waitForServerReady(child);
-  });
+    port = await waitForServerPort(child);
+  }, 60_000);
 
   afterAll(() => {
     child.kill();
   });
 
   it('responde ao handshake initialize via POST /mcp', async () => {
-    const response = await fetch(`http://localhost:${PORT}/mcp`, {
+    const response = await fetch(`http://localhost:${port}/mcp`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -60,13 +62,13 @@ describe('e2e http', () => {
   });
 
   it('retorna 404 para rotas desconhecidas', async () => {
-    const response = await fetch(`http://localhost:${PORT}/rota-inexistente`);
+    const response = await fetch(`http://localhost:${port}/rota-inexistente`);
     expect(response.status).toBe(404);
   });
 
   it('retorna 413 para um corpo maior que o limite permitido', async () => {
     const corpoGigante = 'x'.repeat(2 * 1024 * 1024); // 2 MiB > limite de 1 MiB
-    const response = await fetch(`http://localhost:${PORT}/mcp`, {
+    const response = await fetch(`http://localhost:${port}/mcp`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

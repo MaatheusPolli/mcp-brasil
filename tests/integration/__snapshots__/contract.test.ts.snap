@@ -1,0 +1,119 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`contrato das tools > mant�m os JSON Schemas de entrada 1`] = `
+{
+  "buscar_ddd": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "ddd": {
+        "description": "Código DDD brasileiro de 2 dígitos, ex.: "11", "21".",
+        "pattern": "^\\d{2}$",
+        "type": "string",
+      },
+    },
+    "required": [
+      "ddd",
+    ],
+    "type": "object",
+  },
+  "consultar_banco": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "codigo": {
+        "description": "Código COMPE do banco, ex.: "001" para Banco do Brasil ou "341" para Itaú.",
+        "pattern": "^\\d{1,3}$",
+        "type": "string",
+      },
+    },
+    "required": [
+      "codigo",
+    ],
+    "type": "object",
+  },
+  "consultar_cep": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "cep": {
+        "description": "CEP brasileiro, com ou sem traço.",
+        "pattern": "^\\d{5}-?\\d{3}$",
+        "type": "string",
+      },
+    },
+    "required": [
+      "cep",
+    ],
+    "type": "object",
+  },
+  "consultar_cnpj": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "cnpj": {
+        "description": "CNPJ brasileiro, com ou sem máscara (pontos, barra, traço).",
+        "maxLength": 30,
+        "minLength": 14,
+        "type": "string",
+      },
+    },
+    "required": [
+      "cnpj",
+    ],
+    "type": "object",
+  },
+  "consultar_municipios": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "uf": {
+        "description": "Sigla da unidade federativa, ex.: "SP", "RJ", "MG".",
+        "pattern": "^[A-Za-z]{2}$",
+        "type": "string",
+      },
+    },
+    "required": [
+      "uf",
+    ],
+    "type": "object",
+  },
+  "feriados": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "ano": {
+        "description": "Ano de referência para os feriados nacionais, ex.: 2026.",
+        "maximum": 2199,
+        "minimum": 1900,
+        "type": "integer",
+      },
+    },
+    "required": [
+      "ano",
+    ],
+    "type": "object",
+  },
+  "listar_bancos": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "properties": {},
+    "type": "object",
+  },
+  "validar_documento": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "documento": {
+        "description": "Número de CPF ou CNPJ, com ou sem máscara (pontos, traço, barra).",
+        "maxLength": 30,
+        "minLength": 11,
+        "type": "string",
+      },
+    },
+    "required": [
+      "documento",
+    ],
+    "type": "object",
+  },
+}
+`;

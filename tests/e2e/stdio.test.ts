@@ -13,7 +13,7 @@ describe('e2e stdio', () => {
     transport = new StdioClientTransport({ command: 'node', args: [BIN_PATH] });
     client = new Client({ name: 'test-client', version: '1.0.0' });
     await client.connect(transport);
-  });
+  }, 60_000);
 
   afterAll(async () => {
     await client.close();

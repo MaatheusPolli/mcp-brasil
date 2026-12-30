@@ -168,15 +168,24 @@ Para testar manualmente contra um cliente MCP local, aponte-o para `node bin/mcp
 
 ## Configuração (variáveis de ambiente)
 
-| Variável        | Padrão  | Descrição                                                  |
-| --------------- | ------- | ---------------------------------------------------------- |
-| `MCP_TRANSPORT` | `stdio` | `stdio` ou `http`.                                         |
-| `MCP_PORT`      | `3000`  | Porta usada quando `MCP_TRANSPORT=http`.                   |
-| `LOG_LEVEL`     | `info`  | `debug`, `info`, `warn` ou `error`. Logs sempre em stderr. |
+| Variável        | Padrão          | Descrição                                                                                                     |
+| --------------- | --------------- | ------------------------------------------------------------------------------------------------------------- |
+| `MCP_TRANSPORT` | `stdio`         | `stdio` ou `http`.                                                                                            |
+| `MCP_PORT`      | `3000`          | Porta usada quando `MCP_TRANSPORT=http`.                                                                      |
+| `LOG_LEVEL`     | `info`          | `debug`, `info`, `warn` ou `error`. Logs sempre em stderr.                                                    |
+| `CACHE_TTL_*`   | tabela de tools | TTL em segundos (inteiro positivo) por cache: `CEP`, `CNPJ`, `BANCOS`, `FERIADOS`, `MUNICIPIOS`, `DDD`, `UF`. |
+
+O servidor não carrega arquivos `.env`; veja [`.env.example`](./.env.example) como referência.
+
+## Release
+
+O workflow [`release.yml`](./.github/workflows/release.yml) publica no npm quando uma tag `vX.Y.Z` é enviada. Antes, `scripts/check-release.ts` exige que a tag, o `package.json` e a `VERSION` do servidor coincidam, que o `CHANGELOG.md` tenha a seção da versão e que o pacote não esteja marcado como `private`.
+
+O pacote **ainda não foi publicado** e segue com `private: true`, então `npx mcp-brasil` só funcionará depois da publicação. Para publicar: decidir a publicação, remover `private`, cadastrar o segredo `NPM_TOKEN` no GitHub e criar a tag.
 
 ## Status
 
-Implementado e testado (23 arquivos de teste passando).
+Implementado e testado (25 arquivos de teste passando).
 
 Pendências conhecidas:
 

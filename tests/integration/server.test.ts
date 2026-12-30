@@ -73,7 +73,7 @@ describe('servidor MCP (InMemoryTransport + APIs mockadas)', () => {
 
   it('lê o resource brasil://uf/SP via IBGE mockado', async () => {
     const result = await client.readResource({ uri: 'brasil://uf/SP' });
-    const conteudo = JSON.parse(result.contents[0]?.text as string);
+    const conteudo = JSON.parse((result.contents[0] as { text: string }).text);
     expect(conteudo).toEqual({ sigla: 'SP', nome: 'São Paulo', regiao: 'Sudeste' });
   });
 

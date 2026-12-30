@@ -1,4 +1,4 @@
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { http, HttpResponse } from 'msw';
 import { setupServer } from 'msw/node';
 import { RATE_LIMIT_CAPACITY, fetchJson, rateLimiter } from '../../src/infra/http.js';
@@ -7,8 +7,16 @@ import { NotFoundError, ProviderError, RateLimitError } from '../../src/domain/e
 const server = setupServer();
 
 beforeAll(() => server.listen({ onUnhandledRequest: 'error' }));
-beforeEach(() => rateLimiter.resetAll());
-afterEach(() => server.resetHandlers());
+beforeEach(() => {
+  rateLimiter.resetAll();
+  // Congela só o relógio (os timers continuam reais): sem isso o bucket é
+  // reabastecido enquanto o teste o esvazia numa máquina lenta.
+  vi.useFakeTimers({ toFake: ['Date'] });
+});
+afterEach(() => {
+  vi.useRealTimers();
+  server.resetHandlers();
+});
 afterAll(() => server.close());
 
 describe('fetchJson', () => {

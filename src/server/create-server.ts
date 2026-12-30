@@ -6,7 +6,7 @@ import { tools } from '../tools/registry.js';
 // ler o package.json em runtime aqui porque o caminho relativo até ele muda
 // entre execução via tsx (a partir de src/) e o bundle único gerado pelo
 // tsup (a partir de dist/), o que tornaria a resolução do caminho frágil.
-const VERSION = '0.2.1';
+export const VERSION = '0.2.1';
 
 export function createServer(): McpServer {
   const server = new McpServer({
